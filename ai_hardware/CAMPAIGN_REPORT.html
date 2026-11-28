@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SiliconSprint 2026 — Campaign Report</title>
+<style>
+:root{--bg:#0a0e17;--panel:#121a2b;--line:#243354;--txt:#e8eefc;--mut:#93a4c4;--ok:#3ddc97;--warn:#ffb84d;--bad:#ff6b81;--acc:#7c9cff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.6 ui-sans-serif,system-ui,"Segoe UI",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:48px 24px 90px}
+header{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:34px}
+.kicker{letter-spacing:.24em;text-transform:uppercase;font-size:11px;color:var(--acc);font-weight:700}
+h1{font-size:42px;line-height:1.1;margin:10px 0 8px;letter-spacing:-.02em}
+.sub{color:var(--mut);font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin:26px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--acc)}
+.card.good:before{background:var(--ok)}.card.warn:before{background:var(--warn)}.card.bad:before{background:var(--bad)}
+.card h2{margin:0 0 6px;font-size:19px}.card .tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:.06em;margin-top:10px}
+.b-ok{background:#12382b;color:var(--ok)}.b-warn{background:#3a2a12;color:var(--warn)}.b-bad{background:#3a1620;color:var(--bad)}
+.big{font-size:30px;font-weight:750;letter-spacing:-.02em;margin:12px 0 2px}.unit{font-size:14px;color:var(--mut);font-weight:500}
+table{width:100%;border-collapse:collapse;margin:14px 0}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+code{background:#0d1526;border:1px solid var(--line);padding:2px 6px;border-radius:5px;font-size:13px;color:#c7d6ff}
+h3{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin:42px 0 14px}
+ul{padding-left:20px}li{margin:8px 0}.muted{color:var(--mut)}
+.path{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:#c7d6ff;word-break:break-all}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:var(--mut);font-size:12px}
+</style></head><body><div class="wrap">
+<header><div class="kicker">IEEE NITK × BITS Hyderabad · 24-hour hardware marathon</div>
+<h1>SiliconSprint 2026 — Campaign Report</h1>
+<div class="sub">Repository audit · toolchain build · four-track engineering · measured results · submission readiness</div></header>
+
+<h3>Mission status</h3>
+<div class="grid">
+<div class="card good"><div class="tag">Track 4 · Digital Signal Processing</div><h2>Signal recovery</h2>
+<div class="big">+4.10 <span class="unit">dB mean SNR gain</span></div>
+<div class="muted">10/10 validation cases improved · worst case +1.82 dB · development +4.43 dB</div>
+<span class="badge b-ok">SUBMISSION PACKAGE READY</span></div>
+<div class="card good"><div class="tag">Track 3 · Hardware for AI</div><h2>Tensor-core coprocessor</h2>
+<div class="big">5/5 <span class="unit">verification tests passed</span></div>
+<div class="muted">12/12 instruction groups · byte-exact GPT output · area 428,103 µm² under cap</div>
+<span class="badge b-ok">PHASE 1 COMPLETE</span></div>
+<div class="card good"><div class="tag">Track 1 · Digital Design</div><h2>CVA6 packed SIMD</h2>
+<div class="big">GATE 1 <span class="unit">all required criteria met</span></div>
+<div class="muted">Build PASS · VADD 1/1 · mandatory set 5/5 · Spike cross-check 1/1 · scalar smoke 53/53</div>
+<span class="badge b-ok">STAGE 1 COMPLETE</span></div>
+<div class="card warn"><div class="tag">Track 2 · Mixed Signal</div><h2>4-bit DAC</h2>
+<div class="big">Q1 <span class="unit">draft schematic</span></div>
+<div class="muted">E24-only resistor network with two op-amps; LTspice GUI verification still required</div>
+<span class="badge b-warn">UNVERIFIED</span></div>
+</div>
+
+<h3>What was built</h3>
+<table><tr><th>Track</th><th>Real artifact</th><th>Measured evidence</th></tr>
+<tr><td>DSP</td><td class="path">submission\dsp\dsp_submission.zip</td><td>validation_results.csv — +4.10 dB avg, min +1.82, max +8.45; all 10 cases finite, 80,000 samples, float32</td></tr>
+<tr><td>AI Hardware</td><td class="path">submission\aihw\xtc_coproc.sv</td><td>make test: 5/5 PASS, 12/12 instructions, 28/28 reserved encodings, tiny_gpt byte-exact</td></tr>
+<tr><td>Digital</td><td class="path">submission\digital\ (9 files)</td><td>organizers’ grader: G1.0 PASS, G1.1 1/1, G1.2 5/5, G1.3 1/1, G1.4 53/53 — required criteria met</td></tr>
+<tr><td>Mixed Signal</td><td class="path">SiliconSprint_MixedSignalTrack\Q1_DAC.asc</td><td>template test bench untouched; 160k E24 parallel strings + 10k feedback, two UniversalOpamp2</td></tr>
+</table>
+
+<h3>Method highlights</h3>
+<ul>
+<li><b>DSP.</b> FFT analysis showed the interference is narrowband and time-varying — single tones, multi-tone mixes and swept chirps. A global notch misses the sweeps, so the solution tracks the dominant spectral peak per STFT frame, interpolates gaps, median-filters the track, and applies a 60 Hz notch with linear skirts. A small parameter grid was tuned on the development data and confirmed on the held-out validation set.</li>
+<li><b>AI Hardware.</b> All 12 Xtc instructions implemented in SystemVerilog with correct PCPI handshaking, DTCM port-B timing, trace reporting and reserved-encoding traps. The expensive instructions are split across cycles to keep synthesis area at 428k µm², well under the 1,063,495 µm² cap.</li>
+<li><b>Digital.</b> A dedicated VALU functional unit was added to CVA6: new fu type, decoder path for custom-0, issue-stage busy/valid plumbing, execute-stage result mux, and a lane-wise arithmetic module.</li>
+<li><b>Security.</b> 1,678 files audited for download-and-run scripts, hidden network calls, credential theft, obfuscation and privilege tricks. No malicious content found. Keyword auditing is not proof of safety, but the scripts actually executed were read directly.</li>
+</ul>
+
+<h3>Submission checklist — user account required</h3>
+<ul>
+<li>Copy the nine files in <code>submission\digital\</code> over the same paths in the private Digital repo (instructions in its README.txt).</li>
+<li>Create the private team repositories with “Use template” (never forks); add collaborators <code>SiliconSprint2026</code> and <code>silicon-sprint-bphc</code>; register via the WhatsApp channel.</li>
+<li>Upload <code>dsp_submission.zip</code> to the DSP repo.</li>
+<li>Copy <code>xtc_coproc.sv</code> into <code>rtl/</code>, plus <code>FEATURES.md</code> and <code>ATTRIBUTION.md</code> at the AI Hardware repo root.</li>
+<li>Open <code>Q1_DAC.asc</code> in LTspice, verify c0…c15, save a real screenshot.</li>
+<li>Push often and submit the final commit SHA before 28 Nov, 5:00 PM IST.</li>
+</ul>
+<footer>Generated locally · all numbers above produced by executing the supplied graders and datasets · nothing has been submitted on your behalf.</footer>
+</div></body></html>
